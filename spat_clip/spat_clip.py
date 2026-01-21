@@ -16,7 +16,7 @@ from typing import List, Optional, Tuple, Union, Callable
 
 import torch
 from PIL import Image
-from pkg_resources import packaging
+from packaging.version import parse as parse_version
 from torch.nn import Module
 from torchvision.transforms import (CenterCrop, Compose, Normalize, Resize,
                                     ToTensor)
@@ -37,7 +37,7 @@ try:
 except ImportError:
     BICUBIC = Image.BICUBIC
 
-if packaging.version.parse(torch.__version__) < packaging.version.parse("1.7.1"):
+if parse_version(torch.__version__) < parse_version("1.7.1"):
     warnings.warn("PyTorch version 1.7.1 or higher is recommended for optimal performance.")
 
 __all__ = ["available_models", "load", "tokenize"]
